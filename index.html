@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNE-ISO/IEC 42001 - Gestión de Inteligencia Artificial</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- React y ReactDOM desde CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel Standalone para JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Componente Header
+        function Header() {
+            return (
+                <header className="header">
+                    <div className="container">
+                        <h1>UNE-ISO/IEC 42001</h1>
+                        <p className="subtitle">Sistema de Gestión de Inteligencia Artificial - Gestión Responsable y Transparente</p>
+                    </div>
+                </header>
+            );
+        }
+
+        // Componente de Navegación por pestañas
+        function TabNavigation({ activeTab, onTabChange }) {
+            const tabs = [
+                { id: 'overview', label: 'Descripción General' },
+                { id: 'scope', label: 'Alcance' },
+                { id: 'benefits', label: 'Beneficios' },
+                { id: 'implementation', label: 'Implementación' },
+                { id: 'dashboard', label: 'Dashboard de Activos' },
+                { id: 'resources', label: 'Recursos' }
+            ];
+
+            return (
+                <nav className="tab-navigation">
+                    <div className="container">
+                        {tabs.map(tab => (
+                            <button
+                                key={tab.id}
+                                className={`tab-button ${activeTab === tab.id ? 'active' : ''}`}
+                                onClick={() => onTabChange(tab.id)}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
+                </nav>
+            );
+        }
+
+        // Componente de Descripción General
+        function OverviewSection() {
+            return (
+                <div className="content-section">
+                    <h2>¿Qué es UNE-ISO/IEC 42001?</h2>
+                    <p className="intro-text">
+                        La certificación <strong>UNE-ISO/IEC 42001</strong> de AENOR asegura una gestión responsable 
+                        y transparente de la inteligencia artificial en las organizaciones. Es el primer estándar 
+                        internacional certificable específicamente diseñado para establecer, implementar, mantener 
+                        y mejorar continuamente un Sistema de Gestión de Inteligencia Artificial (SGIA).
+                    </p>
+                    
+                    <div className="info-grid">
+                        <div className="info-card">
+                            <h3>🤖 Propósito Principal</h3>
+                            <p>Establecer un marco de gestión para el uso responsable, ético y transparente de 
+                            sistemas de inteligencia artificial, garantizando que las organizaciones implementen 
+                            IA de manera segura, confiable y alineada con los valores humanos y los requisitos legales.</p>
+                        </div>
+                        <div className="info-card">
+                            <h3>🛡️ Gestión de Riesgos IA</h3>
+                            <p>Proporciona metodologías específicas para identificar, evaluar y mitigar riesgos 
+                            asociados a sistemas de IA: sesgos algorítmicos, privacidad de datos, seguridad, 
+                            transparencia en decisiones automatizadas y cumplimiento normativo.</p>
+                        </div>
+                        <div className="info-card">
+                            <h3>⚖️ Cumplimiento Legal</h3>
+                            <p>Ayuda a las organizaciones a cumplir con regulaciones emergentes como el Reglamento 
+                            de IA de la UE (AI Act), GDPR, y otras normativas sobre protección de datos, ética en IA 
+                            y derechos digitales a nivel internacional.</p>
+                        </div>
+                        <div className="info-card">
+                            <h3>🌍 Aplicabilidad Universal</h3>
+                            <p>Aplicable a cualquier organización que desarrolle, implemente, use o proporcione 
+                            productos y servicios basados en IA: empresas tecnológicas, sector financiero, salud, 
+                            manufactura, retail, gobierno, educación y más.</p>
+                        </div>
+                        <div className="info-card">
+                            <h3>🎯 IA Responsable y Ética</h3>
+                            <p>Promueve principios de IA ética: equidad, transparencia (explicabilidad), 
+                            responsabilidad (accountability), privacidad by design, inclusión, sostenibilidad 
+                            y respeto por los derechos humanos fundamentales.</p>
+                        </div>
+                        <div className="info-card">
+                            <h3>🔄 Integración con ISO</h3>
+                            <p>Compatible e integrable con otros sistemas de gestión ISO: ISO 9001 (Calidad), 
+                            ISO 27001 (Seguridad de la Información), ISO 27701 (Privacidad), ISO 20000 (TI), 
+                            ISO 22301 (Continuidad del Negocio) e ISO 37001 (Antisoborno).</p>
+                        </div>
+                    </div>
+
+                    <div className="highlight-section">
+                        <h3>🏆 Certificación AENOR</h3>
+                        <p>AENOR es la Asociación Española de Normalización y Certificación, organismo oficial 
+                        reconocido internacionalmente. La certificación UNE-ISO/IEC 42001 por AENOR demuestra:</p>
+                        <ul className="certification-benefits">
+                            <li>✅ Compromiso con la IA responsable y ética</li>
+                            <li>✅ Cumplimiento de estándares internacionales</li>
+                            <li>✅ Confianza de clientes, inversores y reguladores</li>
+                            <li>✅ Ventaja competitiva en mercados regulados</li>
+                            <li>✅ Reducción de riesgos legales y reputacionales</li>
+                            <li>✅ Mejora continua en gobernanza de IA</li>
+                        </ul>
+                    </div>
+                </div>
+            );
+        }
+
+        // Componente de Alcance
+        function ScopeSection() {
+            return (
+                <div className="content-section">
+                    <h2>Alcance de la Norma UNE-ISO/IEC 42001</h2>
+                    
+                    <div className="scope-content">
+                        <h3>Áreas Específicas Cubiertas por el SGIA</h3>
+                        <ul className="feature-list">
+                            <li><strong>Gobernanza de IA:</strong> Roles y responsabilidades claras, comités de ética en IA, 
+                            políticas de gobernanza, supervisión de alto nivel y rendición de cuentas en decisiones de IA.</li>
+                            
+                            <li><strong>Gestión del Ciclo de Vida de IA:</strong> Desde la concepción, diseño, desarrollo, 
+                            validación, despliegue, monitoreo continuo hasta el retiro de sistemas de IA. Incluye gestión 
+                            de modelos, datos de entrenamiento y actualizaciones.</li>
+                            
+                            <li><strong>Evaluación de Riesgos de IA:</strong> Identificación de riesgos específicos de IA 
+                            (sesgos, discriminación, privacidad, seguridad, transparencia), evaluación de impacto, 
+                            clasificación por nivel de riesgo (alto, medio, bajo) y planes de mitigación.</li>
+                            
+                            <li><strong>Transparencia y Explicabilidad:</strong> Capacidad de explicar decisiones automatizadas, 
+                            documentación de algoritmos, trazabilidad de datos, comunicación clara a usuarios sobre uso de IA.</li>
+                            
+                            <li><strong>Privacidad y Protección de Datos:</strong> Cumplimiento GDPR/LOPD, minimización de datos, 
+                            anonimización/pseudonimización, consentimiento informado, derechos de los interesados (acceso, 
+                            rectificación, supresión, portabilidad).</li>
+                            
+                            <li><strong>Seguridad de Sistemas IA:</strong> Protección contra ataques adversarios, robustez 
+                            ante perturbaciones, seguridad en el procesamiento de datos, cifrado, control de accesos y 
+                            auditoría de seguridad.</li>
+                            
+                            <li><strong>Calidad de Datos:</strong> Gestión de conjuntos de datos (datasets), validación, 
+                            limpieza, etiquetado, detección de sesgos en datos de entrenamiento, diversidad y representatividad.</li>
+                            
+                            <li><strong>Impacto Social y Ético:</strong> Evaluaciones de impacto en derechos humanos, 
+                            equidad, inclusión, accesibilidad, impacto ambiental de IA (huella de carbono de entrenamiento 
+                            de modelos), consideraciones éticas.</li>
+                            
+                            <li><strong>Competencias y Formación:</strong> Capacitación del personal en IA responsable, 
+                            ética en IA, gestión de riesgos, alfabetización en IA para todos los niveles organizacionales.</li>
+                            
+                            <li><strong>Gestión de Proveedores de IA:</strong> Due diligence de terceros, evaluación de 
+                            proveedores de modelos, APIs y servicios de IA, contratos con cláusulas de responsabilidad 
+                            y cumplimiento normativo.</li>
+                            
+                            <li><strong>Documentación y Registros:</strong> Mantenimiento de documentación técnica, 
+                            registros de decisiones, logs de operación de sistemas IA, informes de incidentes y auditorías.</li>
+                            
+                            <li><strong>Mejora Continua:</strong> Monitoreo del rendimiento de IA, detección de deriva 
+                            de modelos (model drift), actualizaciones, reentrenamiento, feedback de usuarios y lecciones aprendidas.</li>
+                        </ul>
+
+                        <h3>Estructura de Alto Nivel (HLS) Adaptada a IA</h3>
+                        <p>La UNE-ISO/IEC 42001 sigue la Estructura de Alto Nivel común a todas las normas ISO, 
+                        adaptada específicamente para sistemas de gestión de IA:</p>
+                        <ol className="structured-list">
+                            <li><strong>Contexto de la Organización:</strong> Comprensión del contexto interno y externo, 
+                            partes interesadas, alcance del SGIA, ecosistema de IA.</li>
+                            
+                            <li><strong>Liderazgo:</strong> Compromiso de la alta dirección, política de IA, roles y 
+                            responsabilidades, comité de ética en IA.</li>
+                            
+                            <li><strong>Planificación:</strong> Evaluación de riesgos y oportunidades específicas de IA, 
+                            objetivos del SGIA, planificación de acciones.</li>
+                            
+                            <li><strong>Apoyo:</strong> Recursos (humanos, tecnológicos, financieros), competencias, 
+                            concienciación, comunicación, información documentada.</li>
+                            
+                            <li><strong>Operación:</strong> Planificación y control operacional del ciclo de vida de IA, 
+                            evaluación de impacto, gestión de cambios, gestión de incidentes.</li>
+                            
+                            <li><strong>Evaluación del Desempeño:</strong> Seguimiento, medición, análisis, evaluación, 
+                            auditoría interna, revisión por la dirección del SGIA.</li>
+                            
+                            <li><strong>Mejora:</strong> No conformidades, acciones correctivas, mejora continua del SGIA 
+                            y de los sistemas de IA.</li>
+                        </ol>
+
+                        <h3>Requisitos Adicionales Específicos de IA</h3>
+                        <p>La norma incluye controles adicionales específicos para IA en el Anexo A, que cubren:</p>
+                        <ul className="feature-list">
+                            <li>Gestión de algoritmos y modelos de machine learning</li>
+                            <li>Validación y verificación de sistemas de IA</li>
+                            <li>Monitoreo continuo post-despliegue</li>
+                            <li>Gestión de sesgo y equidad algorítmica</li>
+                            <li>Explicabilidad e interpretabilidad</li>
+                            <li>Interacción humano-IA y supervisión humana</li>
+                            <li>Procedimientos de apelación y revisión de decisiones automatizadas</li>
+                        </ul>
+                    </div>
+                </div>
+            );
+        }
+
+        // Componente de Beneficios
+        function BenefitsSection() {
+            const benefits = [
+                {
+                    category: 'Cumplimiento Normativo',
+                    items: [
+                        'Alineación con el AI Act de la UE y futuras regulaciones',
+                        'Cumplimiento de GDPR en sistemas de IA',
+                        'Preparación para auditorías regulatorias',
+                        'Reducción de sanciones y multas por incumplimiento',
+                        'Documentación certificada para autoridades competentes'
+                    ]
+                },
+                {
+                    category: 'Gestión de Riesgos',
+                    items: [
+                        'Identificación temprana de riesgos de IA',
+                        'Mitigación de sesgos algorítmicos y discriminación',
+                        'Protección contra ataques adversarios en IA',
+                        'Reducción de riesgos reputacionales y legales',
+                        'Gestión proactiva de incidentes de IA'
+                    ]
+                },
+                {
+                    category: 'Confianza y Reputación',
+                    items: [
+                        'Certificación reconocida internacionalmente',
+                        'Mayor confianza de clientes y usuarios',
+                        'Transparencia en el uso de IA',
+                        'Diferenciación competitiva en el mercado',
+                        'Mejora de la imagen corporativa como organización responsable'
+                    ]
+                },
+                {
+                    category: 'Operacionales',
+                    items: [
+                        'Procesos estandarizados para desarrollo de IA',
+                        'Mejora en la calidad de sistemas de IA',
+                        'Reducción de costos por errores en IA',
+                        'Ciclo de vida de IA bien gestionado',
+                        'Optimización de recursos tecnológicos y humanos'
+                    ]
+                },
+                {
+                    category: 'Estratégicos',
+                    items: [
+                        'Acceso a licitaciones públicas que requieren certificación',
+                        'Ventaja en sectores regulados (banca, salud, seguros)',
+                        'Facilitación de asociaciones y colaboraciones B2B',
+                        'Atracción de inversores preocupados por ESG',
+                        'Preparación para el futuro regulatorio de IA'
+                    ]
+                },
+                {
+                    category: 'Ética y Sostenibilidad',
+                    items: [
+                        'IA alineada con valores humanos y derechos fundamentales',
+                        'Responsabilidad social corporativa demostrable',
+                        'Inclusión y accesibilidad en sistemas de IA',
+                        'Reducción del impacto ambiental de IA',
+                        'Cultura organizacional de IA responsable'
+                    ]
+                }
+            ];
+
+            return (
+                <div className="content-section">
+                    <h2>Beneficios de Implementar UNE-ISO/IEC 42001</h2>
+                    
+                    <div className="benefits-grid">
+                        {benefits.map((benefit, index) => (
+                            <div key={index} className="benefit-card">
+                                <h3>{benefit.category}</h3>
+                                <ul>
+                                    {benefit.items.map((item, i) => (
+                                        <li key={i}>✓ {item}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="additional-benefits">
+                        <h3>🎯 ¿Por qué certificarse ahora?</h3>
+                        <div className="urgency-box">
+                            <p><strong>El momento es crítico:</strong> Con la entrada en vigor progresiva del 
+                            Reglamento de IA de la UE (2024-2027) y el aumento de regulaciones globales, las 
+                            organizaciones que implementen IA responsable desde ahora tendrán una ventaja 
+                            competitiva significativa.</p>
+                            <p>Las organizaciones certificadas en UNE-ISO/IEC 42001 demuestran liderazgo en 
+                            gobernanza de IA y están mejor preparadas para navegar el complejo panorama 
+                            regulatorio emergente.</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Componente de Implementación
+        function ImplementationSection() {
+            return (
+                <div className="content-section">
+                    <h2>Pasos para la Implementación del SGIA</h2>
+                    
+                    <div className="timeline">
+                        <div className="timeline-item">
+                            <div className="timeline-marker">1</div>
+                            <div className="timeline-content">
+                                <h3>Gap Analysis (Análisis de Brechas)</h3>
+                                <p>Evaluar el estado actual de los sistemas de IA en la organización, 
+                                identificar brechas respecto a los requisitos de UNE-ISO/IEC 42001, mapear 
+                                casos de uso de IA, evaluar riesgos preliminares y definir el alcance del SGIA.</p>
+                                <span className="timeline-duration">Duración: 3-6 semanas</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">2</div>
+                            <div className="timeline-content">
+                                <h3>Compromiso de la Dirección y Gobernanza</h3>
+                                <p>Asegurar el compromiso de la alta dirección, establecer política de IA, 
+                                crear comité de ética/gobernanza de IA, definir roles y responsabilidades 
+                                (Chief AI Officer, DPO, responsables de ética), asignar recursos.</p>
+                                <span className="timeline-duration">Duración: 2-4 semanas</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">3</div>
+                            <div className="timeline-content">
+                                <h3>Evaluación de Riesgos de IA</h3>
+                                <p>Realizar evaluaciones de impacto en IA (AI Impact Assessments), identificar 
+                                y clasificar riesgos específicos (sesgos, privacidad, seguridad, transparencia), 
+                                desarrollar planes de tratamiento de riesgos.</p>
+                                <span className="timeline-duration">Duración: 4-8 semanas</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">4</div>
+                            <div className="timeline-content">
+                                <h3>Capacitación y Concienciación</h3>
+                                <p>Formar al personal en IA responsable, ética en IA, requisitos de la norma, 
+                                gestión de riesgos de IA, privacidad y seguridad. Programas específicos para 
+                                desarrolladores, gestores de producto y alta dirección.</p>
+                                <span className="timeline-duration">Duración: 6-10 semanas (continuo)</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">5</div>
+                            <div className="timeline-content">
+                                <h3>Documentación del SGIA</h3>
+                                <p>Crear políticas de IA, procedimientos operativos, instrucciones técnicas, 
+                                guías de desarrollo ético, protocolos de validación, registros de decisiones, 
+                                documentación de algoritmos y modelos.</p>
+                                <span className="timeline-duration">Duración: 8-14 semanas</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">6</div>
+                            <div className="timeline-content">
+                                <h3>Implementación de Controles</h3>
+                                <p>Implementar controles del Anexo A de la norma: gestión del ciclo de vida de IA, 
+                                transparencia, explicabilidad, privacidad by design, seguridad, calidad de datos, 
+                                monitoreo continuo, gestión de sesgos.</p>
+                                <span className="timeline-duration">Duración: 4-8 meses</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">7</div>
+                            <div className="timeline-content">
+                                <h3>Auditoría Interna</h3>
+                                <p>Realizar auditorías internas del SGIA, verificar conformidad con requisitos, 
+                                identificar no conformidades, implementar acciones correctivas, validar 
+                                efectividad de controles.</p>
+                                <span className="timeline-duration">Duración: 3-6 semanas</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">8</div>
+                            <div className="timeline-content">
+                                <h3>Revisión por la Dirección</h3>
+                                <p>La alta dirección revisa el SGIA, analiza resultados de auditorías, 
+                                evalúa la eficacia del sistema, toma decisiones estratégicas y autoriza 
+                                la solicitud de certificación externa.</p>
+                                <span className="timeline-duration">Duración: 1-2 semanas</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">9</div>
+                            <div className="timeline-content">
+                                <h3>Auditoría de Certificación AENOR</h3>
+                                <p>Auditoría de etapa 1 (revisión documental), auditoría de etapa 2 
+                                (verificación in situ de la implementación), resolución de hallazgos, 
+                                obtención de la certificación UNE-ISO/IEC 42001.</p>
+                                <span className="timeline-duration">Duración: 6-10 semanas</span>
+                            </div>
+                        </div>
+
+                        <div className="timeline-item">
+                            <div className="timeline-marker">10</div>
+                            <div className="timeline-content">
+                                <h3>Mantenimiento y Mejora Continua</h3>
+                                <p>Auditorías de seguimiento anuales, actualización ante cambios regulatorios, 
+                                mejora continua del SGIA, recertificación cada 3 años, adaptación a nuevas 
+                                tecnologías de IA.</p>
+                                <span className="timeline-duration">Proceso continuo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="implementation-tips">
+                        <h3>💡 Factores Críticos de Éxito</h3>
+                        <ul>
+                            <li><strong>Liderazgo comprometido:</strong> El apoyo visible de la alta dirección es fundamental</li>
+                            <li><strong>Equipos multidisciplinarios:</strong> Involucrar TI, legal, ética, negocio y cumplimiento</li>
+                            <li><strong>Enfoque en la cultura:</strong> Fomentar una cultura de IA responsable y ética</li>
+                            <li><strong>Herramientas adecuadas:</strong> Implementar tecnologías de MLOps, monitoreo y auditoría</li>
+                            <li><strong>Colaboración con AENOR:</strong> Trabajar estrechamente con el organismo certificador</li>
+                            <li><strong>Documentación rigurosa:</strong> Mantener trazabilidad completa de decisiones y cambios</li>
+                            <li><strong>Gestión del cambio:</strong> Comunicar beneficios y gestionar resistencia al cambio</li>
+                        </ul>
+                    </div>
+
+                    <div className="implementation-timeline-summary">
+                        <h3>⏱️ Tiempo Total Estimado</h3>
+                        <p><strong>Implementación completa:</strong> 12-18 meses aproximadamente, dependiendo de:</p>
+                        <ul>
+                            <li>Tamaño y complejidad de la organización</li>
+                            <li>Número y criticidad de sistemas de IA</li>
+                            <li>Madurez previa en gestión de IA</li>
+                            <li>Recursos dedicados al proyecto</li>
+                            <li>Existencia de otros sistemas de gestión (ISO 27001, ISO 9001, etc.)</li>
+                        </ul>
+                    </div>
+                </div>
+            );
+        }
+
+        // Datos del Dashboard
+        const activosData = [
+            { id: 'ACT-001', nombre: 'Servidor de la API', descripcion: 'Gestiona servicios API para transacciones en Escolar', tipo: 'Hardware', criticidad: 'Física', nivel: 'Medio', dependencia: 'Infraestructura TI', valoracion: 2.9, riesgo: 3, vulnerabilidad: 'Inyección SQL', amenaza: 'Intrusión', impacto: 'Medio', fecha: '27/09/2025' },
+            { id: 'ACT-002', nombre: 'Servicios en la Nube (NaaS)', descripcion: 'Infraestructura en la nube Portal+', tipo: 'Hardware/Software', criticidad: 'Mixta', nivel: 'Muy Alto', dependencia: 'Desarrollo Web', valoracion: 4.7, riesgo: 4, vulnerabilidad: 'XSS', amenaza: 'Pérdida de datos', impacto: 'NA', fecha: '27/09/2025' },
+            { id: 'ACT-003', nombre: 'Sistema de Gestión Escolar (Gestión Escolar)', descripcion: 'Sistema de gestión de calificaciones y registros', tipo: 'Software', criticidad: 'Lógica', nivel: 'Muy Alto', dependencia: 'Académico', valoracion: 4.7, riesgo: 4, vulnerabilidad: 'Inyección SQL', amenaza: 'Phishing', impacto: 'Muy Alto', fecha: '27/09/2025' },
+            { id: 'ACT-004', nombre: 'Base de Datos Académica', descripcion: 'Contiene los registros académicos y personales de los estudiantes', tipo: 'Documental', criticidad: 'Mixta', nivel: 'Muy Alto', dependencia: 'Base de Datos', valoracion: 5.0, riesgo: 5, vulnerabilidad: 'XSS', amenaza: 'NA', impacto: 'Medio', fecha: '27/09/2025' },
+            { id: 'ACT-005', nombre: 'Contraseñas e Credenciales', descripcion: 'Almacén de contraseñas e históricos, incluyendo APIs y bases de datos', tipo: 'Seguridad de la API/Lógica', criticidad: 'Lógica', nivel: 'Muy Alto', dependencia: 'Seguridad TI', valoracion: 4.7, riesgo: 5, vulnerabilidad: 'Control de Acceso Roto', amenaza: 'Filtración de información', impacto: 'Muy Alto', fecha: '27/09/2025' },
+            { id: 'ACT-006', nombre: 'Intranet Escolar', descripcion: 'Plataforma interna de comunicación y gestión para estudiantes', tipo: 'Comunicación/Servicio', criticidad: 'Lógica', nivel: 'Muy Alto', dependencia: 'Comunicación', valoracion: 4.0, riesgo: 5, vulnerabilidad: 'Inyección SQL', amenaza: 'Intrusión', impacto: 'Muy Alto', fecha: '27/09/2025' },
+            { id: 'ACT-007', nombre: 'Sistema de Correo Electrónico', descripcion: 'Proporciona plataforma de correo electrónico para la comunicación', tipo: 'Comunicación/Software', criticidad: 'Lógica', nivel: 'Muy Alto', dependencia: 'Comunicación', valoracion: 5.0, riesgo: 5, vulnerabilidad: 'Inyección SQL', amenaza: 'NA', impacto: 'Medio', fecha: '27/09/2025' },
+            { id: 'ACT-008', nombre: 'Equipos de Cómputo', descripcion: 'Equipos de personal docente y administrativo para operaciones', tipo: 'Infraestructura TI/Hardware', criticidad: 'Física', nivel: 'Muy Alto', dependencia: 'Infraestructura TI', valoracion: 3.0, riesgo: 4, vulnerabilidad: 'Inyección SQL', amenaza: 'Pérdida de datos', impacto: 'Muy Alto', fecha: '27/09/2025' }
+        ];
+
+        const vulnerabilidadesData = [
+            { codigo: 'VUL-001', vulnerabilidad: 'Inyección SQL', impacto: 5 },
+            { codigo: 'VUL-002', vulnerabilidad: 'XSS', impacto: 4 },
+            { codigo: 'VUL-003', vulnerabilidad: 'Control de Acceso Roto', impacto: 5 },
+            { codigo: 'VUL-004', vulnerabilidad: 'Exposición de Datos Sensibles', impacto: 5 },
+            { codigo: 'VUL-005', vulnerabilidad: 'Configuración Incorrecta', impacto: 4 },
+            { codigo: 'VUL-006', vulnerabilidad: 'NA', impacto: 1 }
+        ];
+
+        const amenazasData = [
+            { codigo: 'AME-001', amenaza: 'Intrusión', impacto: 5 },
+            { codigo: 'AME-002', amenaza: 'Pérdida de datos', impacto: 5 },
+            { codigo: 'AME-003', amenaza: 'Phishing', impacto: 4 },
+            { codigo: 'AME-004', amenaza: 'Ataques DDoS', impacto: 3 },
+            { codigo: 'AME-005', amenaza: 'Pérdida de datos académicos', impacto: 5 },
+            { codigo: 'AME-006', amenaza: 'Alteración de registros', impacto: 5 },
+            { codigo: 'AME-007', amenaza: 'Phishing, uso no autorizado', impacto: 4 },
+            { codigo: 'AME-008', amenaza: 'Ataques internos', impacto: 4 },
+            { codigo: 'AME-009', amenaza: 'Acceso no autorizado', impacto: 5 },
+            { codigo: 'AME-010', amenaza: 'Filtración de información', impacto: 5 },
+            { codigo: 'AME-011', amenaza: 'Pérdida de datos, mal uso de equipos', impacto: 3 },
+            { codigo: 'AME-012', amenaza: 'NA', impacto: 1 }
+        ];
+
+        // Componente de Gráfica de Barras Simple
+        function BarChart({ data, title, color = '#2563eb', maxValue = 5 }) {
+            return (
+                <div className="bar-chart">
+                    <h4>{title}</h4>
+                    <div className="chart-container">
+                        {data.map((item, index) => {
+                            const percentage = (item.value / maxValue) * 100;
+                            return (
+                                <div key={index} className="bar-item">
+                                    <div className="bar-label">{item.label}</div>
+                                    <div className="bar-wrapper">
+                                        <div 
+                                            className="bar-fill" 
+                                            style={{ 
+                                                width: `${percentage}%`, 
+                                                backgroundColor: color 
+                                            }}
+                                        >
+                                            <span className="bar-value">{item.value}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            );
+        }
+
+        // Componente Dashboard
+        function DashboardSection() {
+            const [filterLevel, setFilterLevel] = useState('Todos');
+            const [searchTerm, setSearchTerm] = useState('');
+
+            // Filtrar activos
+            const filteredActivos = activosData.filter(activo => {
+                const matchLevel = filterLevel === 'Todos' || activo.nivel === filterLevel;
+                const matchSearch = activo.nombre.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                  activo.id.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchLevel && matchSearch;
+            });
+
+            // Estadísticas generales
+            const totalActivos = activosData.length;
+            const activosCriticos = activosData.filter(a => a.nivel === 'Muy Alto').length;
+            const riesgoPromedio = (activosData.reduce((sum, a) => sum + a.riesgo, 0) / totalActivos).toFixed(2);
+            const valoracionPromedio = (activosData.reduce((sum, a) => sum + a.valoracion, 0) / totalActivos).toFixed(2);
+
+            // Datos para gráficas
+            const activosPorNivel = [
+                { label: 'Muy Alto', value: activosData.filter(a => a.nivel === 'Muy Alto').length },
+                { label: 'Alto', value: activosData.filter(a => a.nivel === 'Alto').length },
+                { label: 'Medio', value: activosData.filter(a => a.nivel === 'Medio').length },
+                { label: 'Bajo', value: activosData.filter(a => a.nivel === 'Bajo').length }
+            ];
+
+            const riesgosPorActivo = activosData.map(a => ({
+                label: a.id,
+                value: a.riesgo
+            }));
+
+            const vulnerabilidadesPorImpacto = vulnerabilidadesData
+                .filter(v => v.vulnerabilidad !== 'NA')
+                .map(v => ({
+                    label: v.codigo,
+                    value: v.impacto
+                }));
+
+            const amenazasPorImpacto = amenazasData
+                .filter(a => a.amenaza !== 'NA')
+                .slice(0, 8)
+                .map(a => ({
+                    label: a.codigo,
+                    value: a.impacto
+                }));
+
+            const activosPorTipo = [
+                { label: 'Hardware', value: activosData.filter(a => a.tipo.includes('Hardware')).length },
+                { label: 'Software', value: activosData.filter(a => a.tipo.includes('Software')).length },
+                { label: 'Comunicación', value: activosData.filter(a => a.tipo.includes('Comunicación')).length },
+                { label: 'Documental', value: activosData.filter(a => a.tipo === 'Documental').length }
+            ];
+
+            return (
+                <div className="content-section dashboard-section">
+                    <h2>Dashboard de Activos de Información</h2>
+                    <p className="intro-text">
+                        Panel de control para la gestión y visualización de activos de información, 
+                        vulnerabilidades y amenazas identificadas en el sistema de gestión de IA.
+                    </p>
+
+                    {/* Métricas principales */}
+                    <div className="metrics-grid">
+                        <div className="metric-card">
+                            <div className="metric-icon">📊</div>
+                            <div className="metric-value">{totalActivos}</div>
+                            <div className="metric-label">Total Activos</div>
+                        </div>
+                        <div className="metric-card critical">
+                            <div className="metric-icon">🔴</div>
+                            <div className="metric-value">{activosCriticos}</div>
+                            <div className="metric-label">Activos Críticos</div>
+                        </div>
+                        <div className="metric-card">
+                            <div className="metric-icon">⚠️</div>
+                            <div className="metric-value">{riesgoPromedio}</div>
+                            <div className="metric-label">Riesgo Promedio</div>
+                        </div>
+                        <div className="metric-card">
+                            <div className="metric-icon">💎</div>
+                            <div className="metric-value">{valoracionPromedio}</div>
+                            <div className="metric-label">Valoración Promedio</div>
+                        </div>
+                    </div>
+
+                    {/* Gráficas */}
+                    <div className="charts-grid">
+                        <div className="chart-card">
+                            <BarChart 
+                                data={activosPorNivel} 
+                                title="Distribución de Activos por Nivel de Riesgo"
+                                color="#dc2626"
+                                maxValue={8}
+                            />
+                        </div>
+                        <div className="chart-card">
+                            <BarChart 
+                                data={activosPorTipo} 
+                                title="Activos por Tipo"
+                                color="#10b981"
+                                maxValue={5}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="charts-grid">
+                        <div className="chart-card wide">
+                            <BarChart 
+                                data={riesgosPorActivo} 
+                                title="Nivel de Riesgo por Activo"
+                                color="#f59e0b"
+                                maxValue={5}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="charts-grid">
+                        <div className="chart-card">
+                            <BarChart 
+                                data={vulnerabilidadesPorImpacto} 
+                                title="Vulnerabilidades por Nivel de Impacto"
+                                color="#8b5cf6"
+                                maxValue={5}
+                            />
+                        </div>
+                        <div className="chart-card">
+                            <BarChart 
+                                data={amenazasPorImpacto} 
+                                title="Principales Amenazas por Impacto"
+                                color="#ec4899"
+                                maxValue={5}
+                            />
+                        </div>
+                    </div>
+
+                    {/* Filtros */}
+                    <div className="filters-section">
+                        <h3>Inventario de Activos</h3>
+                        <div className="filters-container">
+                            <div className="filter-group">
+                                <label>Filtrar por Nivel:</label>
+                                <select 
+                                    value={filterLevel} 
+                                    onChange={(e) => setFilterLevel(e.target.value)}
+                                    className="filter-select"
+                                >
+                                    <option value="Todos">Todos</option>
+                                    <option value="Muy Alto">Muy Alto</option>
+                                    <option value="Alto">Alto</option>
+                                    <option value="Medio">Medio</option>
+                                    <option value="Bajo">Bajo</option>
+                                </select>
+                            </div>
+                            <div className="filter-group">
+                                <label>Buscar:</label>
+                                <input 
+                                    type="text" 
+                                    placeholder="ID o nombre del activo..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="filter-input"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Tabla de Activos */}
+                    <div className="table-container">
+                        <table className="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre del Activo</th>
+                                    <th>Tipo</th>
+                                    <th>Nivel</th>
+                                    <th>Valoración</th>
+                                    <th>Riesgo</th>
+                                    <th>Vulnerabilidad</th>
+                                    <th>Amenaza</th>
+                                    <th>Impacto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {filteredActivos.map((activo, index) => (
+                                    <tr key={index}>
+                                        <td><strong>{activo.id}</strong></td>
+                                        <td>{activo.nombre}</td>
+                                        <td>{activo.tipo}</td>
+                                        <td>
+                                            <span className={`badge badge-${activo.nivel.toLowerCase().replace(' ', '-')}`}>
+                                                {activo.nivel}
+                                            </span>
+                                        </td>
+                                        <td>{activo.valoracion}</td>
+                                        <td>
+                                            <span className={`risk-indicator risk-${activo.riesgo}`}>
+                                                {activo.riesgo}
+                                            </span>
+                                        </td>
+                                        <td>{activo.vulnerabilidad}</td>
+                                        <td>{activo.amenaza}</td>
+                                        <td>{activo.impacto}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        {filteredActivos.length === 0 && (
+                            <div className="no-results">
+                                No se encontraron activos con los criterios seleccionados.
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Tablas de Vulnerabilidades y Amenazas */}
+                    <div className="secondary-tables">
+                        <div className="table-card">
+                            <h3>Vulnerabilidades Identificadas</h3>
+                            <table className="data-table compact">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Vulnerabilidad</th>
+                                        <th>Impacto (1-5)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {vulnerabilidadesData.map((vul, index) => (
+                                        <tr key={index}>
+                                            <td><strong>{vul.codigo}</strong></td>
+                                            <td>{vul.vulnerabilidad}</td>
+                                            <td>
+                                                <span className={`risk-indicator risk-${vul.impacto}`}>
+                                                    {vul.impacto}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div className="table-card">
+                            <h3>Amenazas Identificadas</h3>
+                            <table className="data-table compact">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Amenaza</th>
+                                        <th>Impacto (1-5)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {amenazasData.map((ame, index) => (
+                                        <tr key={index}>
+                                            <td><strong>{ame.codigo}</strong></td>
+                                            <td>{ame.amenaza}</td>
+                                            <td>
+                                                <span className={`risk-indicator risk-${ame.impacto}`}>
+                                                    {ame.impacto}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    {/* Leyenda */}
+                    <div className="legend-section">
+                        <h3>Leyenda de Niveles</h3>
+                        <div className="legend-grid">
+                            <div className="legend-item">
+                                <span className="badge badge-muy-alto">Muy Alto</span>
+                                <span>Valoración: 4.001 - 5.000</span>
+                            </div>
+                            <div className="legend-item">
+                                <span className="badge badge-alto">Alto</span>
+                                <span>Valoración: 3.001 - 4.000</span>
+                            </div>
+                            <div className="legend-item">
+                                <span className="badge badge-medio">Medio</span>
+                                <span>Valoración: 2.001 - 3.000</span>
+                            </div>
+                            <div className="legend-item">
+                                <span className="badge badge-bajo">Bajo</span>
+                                <span>Valoración: 1.001 - 2.000</span>
+                            </div>
+                            <div className="legend-item">
+                                <span className="badge badge-muy-bajo">Muy Bajo</span>
+                                <span>Valoración: 1.000 - 1.000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Componente de Recursos
+        function ResourcesSection() {
+            return (
+                <div className="content-section">
+                    <h2>Recursos y Referencias</h2>
+                    
+                    <div className="resources-container">
+                        <div className="resource-category">
+                            <h3>📚 Documentación Oficial</h3>
+                            <ul className="resource-list">
+                                <li>
+                                    <strong>ISO/IEC 42001:2023</strong> - Sistema de Gestión de IA - Requisitos
+                                    <br /><small>Disponible en: <a href="https://www.iso.org" target="_blank" rel="noopener">www.iso.org</a></small>
+                                </li>
+                                <li>
+                                    <strong>UNE-ISO/IEC 42001</strong> - Versión española por AENOR
+                                    <br /><small>Disponible en: <a href="https://www.aenor.com" target="_blank" rel="noopener">www.aenor.com</a></small>
+                                </li>
+                                <li>
+                                    <strong>ISO/IEC 23894:2023</strong> - Guía sobre gestión de riesgos en IA
+                                    <br /><small>Complementaria para evaluación de riesgos</small>
+                                </li>
+                                <li>
+                                    <strong>ISO/IEC 38507:2022</strong> - Gobernanza de datos e IA
+                                    <br /><small>Guía para la alta dirección</small>
+                                </li>
+                                <li>
+                                    <strong>AI Act (Reglamento UE)</strong> - Regulación europea de IA
+                                    <br /><small>EUR-Lex - Legislación oficial de la UE</small>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="resource-category">
+                            <h3>🎓 Formación y Capacitación</h3>
+                            <ul className="resource-list">
+                                <li><strong>AENOR:</strong> Cursos oficiales de introducción a ISO/IEC 42001</li>
+                                <li><strong>Auditor Interno:</strong> Certificación en auditoría de SGIA (3 días)</li>
+                                <li><strong>Auditor Líder:</strong> Certificación avanzada (5 días + examen)</li>
+                                <li><strong>Implementador:</strong> Taller práctico de implementación (5 días)</li>
+                                <li><strong>Ethical AI:</strong> Cursos sobre ética y responsabilidad en IA</li>
+                                <li><strong>Risk Management:</strong> Evaluación de impacto y riesgos de IA</li>
+                                <li><strong>AI Governance:</strong> Gobernanza y cumplimiento normativo</li>
+                            </ul>
+                        </div>
+
+                        <div className="resource-category">
+                            <h3>🔧 Herramientas y Tecnologías</h3>
+                            <ul className="resource-list">
+                                <li><strong>MLOps:</strong> Kubeflow, MLflow, Airflow para ciclo de vida de IA</li>
+                                <li><strong>Explicabilidad:</strong> LIME, SHAP, What-If Tool, InterpretML</li>
+                                <li><strong>Bias Detection:</strong> Fairlearn, AI Fairness 360 (IBM), Aequitas</li>
+                                <li><strong>Model Monitoring:</strong> Evidently AI, Arize AI, Fiddler</li>
+                                <li><strong>Documentación:</strong> Plantillas AENOR para SGIA</li>
+                                <li><strong>Privacy:</strong> Differential Privacy libraries, PySyft</li>
+                                <li><strong>Security:</strong> Adversarial Robustness Toolbox (ART)</li>
+                            </ul>
+                        </div>
+
+                        <div className="resource-category">
+                            <h3>🏢 AENOR - Certificación en España</h3>
+                            <ul className="resource-list">
+                                <li><strong>Certificación UNE-ISO/IEC 42001</strong></li>
+                                <li>Organismo acreditado por ENAC</li>
+                                <li>Reconocimiento internacional (IAF)</li>
+                                <li>Proceso de auditoría profesional</li>
+                                <li>Soporte técnico especializado en IA</li>
+                                <li>Contacto: <a href="https://www.aenor.com" target="_blank" rel="noopener">www.aenor.com</a></li>
+                                <li>Teléfono: +34 914 32 60 00</li>
+                            </ul>
+                        </div>
+
+                        <div className="resource-category">
+                            <h3>� Otros Organismos Certificadores</h3>
+                            <ul className="resource-list">
+                                <li><strong>BSI</strong> (British Standards Institution) - Reino Unido</li>
+                                <li><strong>SGS</strong> - Suiza (presencia global)</li>
+                                <li><strong>Bureau Veritas</strong> - Francia</li>
+                                <li><strong>TÜV Rheinland</strong> - Alemania</li>
+                                <li><strong>LRQA</strong> (Lloyd's Register) - Internacional</li>
+                                <li><strong>DNV</strong> - Noruega</li>
+                            </ul>
+                        </div>
+
+                        <div className="resource-category">
+                            <h3>📖 Marco Regulatorio</h3>
+                            <ul className="resource-list">
+                                <li><strong>AI Act (UE):</strong> Reglamento europeo de IA (2024-2027)</li>
+                                <li><strong>GDPR:</strong> Protección de datos personales</li>
+                                <li><strong>LOPD-GDD:</strong> Ley española de protección de datos</li>
+                                <li><strong>NIS2:</strong> Directiva de ciberseguridad</li>
+                                <li><strong>EU Cyber Resilience Act:</strong> Seguridad de productos digitales</li>
+                                <li><strong>NIST AI RMF:</strong> Marco de gestión de riesgos de IA (EE.UU.)</li>
+                            </ul>
+                        </div>
+
+                        <div className="resource-category">
+                            <h3>🌐 Comunidades y Organizaciones</h3>
+                            <ul className="resource-list">
+                                <li><strong>Partnership on AI:</strong> Consorcio internacional sobre IA responsable</li>
+                                <li><strong>IEEE Ethical AI:</strong> Estándares de ética en IA</li>
+                                <li><strong>AI Now Institute:</strong> Investigación sobre impacto social de IA</li>
+                                <li><strong>European AI Alliance:</strong> Plataforma de la Comisión Europea</li>
+                                <li><strong>OECD AI:</strong> Principios y observatorio de IA</li>
+                                <li><strong>Grupo de Expertos UE:</strong> High-Level Expert Group on AI</li>
+                            </ul>
+                        </div>
+
+                        <div className="resource-category">
+                            <h3>📊 Casos de Éxito</h3>
+                            <ul className="resource-list">
+                                <li>Empresas certificadas en UNE-ISO/IEC 42001</li>
+                                <li>Casos de uso en banca y seguros</li>
+                                <li>Implementaciones en sector salud</li>
+                                <li>Casos de éxito en retail y e-commerce</li>
+                                <li>Adopción en administraciones públicas</li>
+                                <li>Estudios de impacto y ROI</li>
+                            </ul>
+                        </div>
+
+                        <div className="resource-category">
+                            <h3>📄 Normas Relacionadas ISO</h3>
+                            <ul className="resource-list">
+                                <li><strong>ISO 27001:</strong> Seguridad de la información</li>
+                                <li><strong>ISO 27701:</strong> Gestión de privacidad</li>
+                                <li><strong>ISO 9001:</strong> Gestión de calidad</li>
+                                <li><strong>ISO 31000:</strong> Gestión de riesgos</li>
+                                <li><strong>ISO 37001:</strong> Sistema antisoborno</li>
+                                <li><strong>ISO 22301:</strong> Continuidad del negocio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Componente Footer
+        function Footer() {
+            return (
+                <footer className="footer">
+                    <div className="container">
+                        <p>&copy; 2025 UNE-ISO/IEC 42001 - Gestión de Inteligencia Artificial. Todos los derechos reservados.</p>
+                        <p className="footer-note">
+                            Esta página es con fines informativos y educativos. Para certificación oficial, 
+                            consulte <a href="https://www.aenor.com" target="_blank" rel="noopener">AENOR</a> o 
+                            <a href="https://www.iso.org" target="_blank" rel="noopener"> ISO.org</a>
+                        </p>
+                    </div>
+                </footer>
+            );
+        }
+
+        // Componente Principal de la Aplicación
+        function App() {
+            const [activeTab, setActiveTab] = useState('overview');
+
+            const renderContent = () => {
+                switch(activeTab) {
+                    case 'overview':
+                        return <OverviewSection />;
+                    case 'scope':
+                        return <ScopeSection />;
+                    case 'benefits':
+                        return <BenefitsSection />;
+                    case 'implementation':
+                        return <ImplementationSection />;
+                    case 'dashboard':
+                        return <DashboardSection />;
+                    case 'resources':
+                        return <ResourcesSection />;
+                    default:
+                        return <OverviewSection />;
+                }
+            };
+
+            return (
+                <div className="app">
+                    <Header />
+                    <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+                    <main className="main-content">
+                        <div className="container">
+                            {renderContent()}
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        }
+
+        // Renderizar la aplicación
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
